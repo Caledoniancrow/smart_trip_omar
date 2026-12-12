@@ -1,0 +1,208 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@font-face {
+  font-family: "Atkinson Hyperlegible Next";
+  src: url("./assets/fonts/atkinson-hyperlegible-next-latin.woff2") format("woff2");
+  font-weight: 200 800;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Young Serif";
+  src: url("./assets/fonts/young-serif-latin.woff2") format("woff2");
+  font-weight: 400;
+  font-display: swap;
+}
+
+@theme {
+  --font-sans: "Atkinson Hyperlegible Next", system-ui, sans-serif;
+  --font-display: "Young Serif", Georgia, serif;
+
+  --color-paper: var(--paper);
+  --color-surface: var(--surface);
+  --color-card: var(--card);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
+  --color-nile: var(--nile);
+  --color-on-nile: var(--on-nile);
+  --color-band: var(--band);
+  --color-on-band: var(--on-band);
+  --color-sun: var(--sun);
+  --color-clay: var(--clay);
+  --color-tag: var(--tag);
+  --color-tag-ink: var(--tag-ink);
+  --color-warn: var(--warn);
+  --color-on-warn: var(--on-warn);
+  --color-drop: var(--drop);
+  --color-toast: var(--toast);
+  --color-on-toast: var(--on-toast);
+
+  --animate-rise: rise 0.35s ease-out both;
+  --animate-pop: pop 0.22s ease-out both;
+  --animate-fade: fade 0.2s ease-out both;
+  --animate-slide-up: slide-up 0.3s ease-out both;
+  --animate-shimmer: shimmer 1.4s linear infinite;
+  --animate-bob: bob 5s ease-in-out infinite;
+  --animate-drift: drift 9s ease-in-out infinite;
+  --animate-glow: glow 4s ease-in-out infinite;
+  --animate-pulse-soft: pulse-soft 2.2s ease-in-out infinite;
+
+  @keyframes rise {
+    from {
+      opacity: 0;
+      transform: translateY(8px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+  @keyframes pop {
+    from {
+      opacity: 0;
+      transform: scale(0.96);
+    }
+    to {
+      opacity: 1;
+      transform: scale(1);
+    }
+  }
+  @keyframes fade {
+    from {
+      opacity: 0;
+    }
+    to {
+      opacity: 1;
+    }
+  }
+  @keyframes slide-up {
+    from {
+      opacity: 0;
+      transform: translateY(16px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+  @keyframes shimmer {
+    from {
+      background-position: -200% 0;
+    }
+    to {
+      background-position: 200% 0;
+    }
+  }
+  @keyframes bob {
+    0%,
+    100% {
+      transform: translateY(0) rotate(0deg);
+    }
+    50% {
+      transform: translateY(-3px) rotate(-1.5deg);
+    }
+  }
+  @keyframes drift {
+    0%,
+    100% {
+      transform: translateX(0);
+    }
+    50% {
+      transform: translateX(14px);
+    }
+  }
+  @keyframes glow {
+    0%,
+    100% {
+      opacity: 0.55;
+    }
+    50% {
+      opacity: 0.9;
+    }
+  }
+  @keyframes pulse-soft {
+    0%,
+    100% {
+      box-shadow: 0 0 0 0 var(--warn-ring);
+    }
+    50% {
+      box-shadow: 0 0 0 6px transparent;
+    }
+  }
+}
+
+:root {
+  color-scheme: light;
+  --paper: #f1e9d8;
+  --surface: #f8f2e4;
+  --card: #fffdf7;
+  --ink: #1d2a2a;
+  --muted: #4a5654;
+  --line: #d8cdb4;
+  --line-strong: #8a7f68;
+  --nile: #0e5a57;
+  --on-nile: #ffffff;
+  --band: #0e5a57;
+  --on-band: #f7f1e3;
+  --sun: #f2b766;
+  --clay: #a8431c;
+  --tag: #e2efe9;
+  --tag-ink: #0b4a47;
+  --warn: #a8431c;
+  --on-warn: #ffffff;
+  --warn-ring: rgb(168 67 28 / 0.45);
+  --drop: #fbeee2;
+  --toast: #1d2a2a;
+  --on-toast: #f7f1e3;
+}
+
+.dark {
+  color-scheme: dark;
+  --paper: #0f1d1c;
+  --surface: #152b29;
+  --card: #1c3533;
+  --ink: #eee6d3;
+  --muted: #b9c2bd;
+  --line: #2a4744;
+  --line-strong: #6d8c88;
+  --nile: #62c2b5;
+  --on-nile: #0b1f1d;
+  --band: #0a3f3d;
+  --on-band: #f7f1e3;
+  --sun: #f0b25e;
+  --clay: #f0946a;
+  --tag: #203f3c;
+  --tag-ink: #b6e6dd;
+  --warn: #f0946a;
+  --on-warn: #2a0f05;
+  --warn-ring: rgb(240 148 106 / 0.45);
+  --drop: #2c3324;
+  --toast: #eee6d3;
+  --on-toast: #0f1d1c;
+}
+
+@layer base {
+  body {
+    @apply bg-paper font-sans text-ink antialiased;
+  }
+
+  :focus-visible {
+    outline: 3px solid var(--clay);
+    outline-offset: 2px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  ::before,
+  ::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
