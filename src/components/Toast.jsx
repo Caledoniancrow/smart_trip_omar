@@ -9,7 +9,7 @@ function ToastItem({ toast, onDismiss }) {
 
   const isError = toast.tone === "error";
   return (
-    <li
+    <div
       role={isError ? "alert" : "status"}
       className="flex animate-slide-up items-start gap-3 rounded-xl bg-toast px-4 py-3 text-on-toast shadow-xl"
     >
@@ -23,16 +23,16 @@ function ToastItem({ toast, onDismiss }) {
       >
         <Icon name="close" className="size-5" />
       </button>
-    </li>
+    </div>
   );
 }
 
 export default function Toast({ toasts, onDismiss }) {
   return (
-    <ul className="fixed bottom-4 left-1/2 z-40 flex w-[min(30rem,calc(100%-2rem))] -translate-x-1/2 flex-col gap-2">
+    <div className="fixed bottom-4 left-1/2 z-40 flex w-[min(30rem,calc(100%-2rem))] -translate-x-1/2 flex-col gap-2">
       {toasts.map((toast) => (
         <ToastItem key={toast.id} toast={toast} onDismiss={onDismiss} />
       ))}
-    </ul>
+    </div>
   );
 }
