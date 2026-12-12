@@ -1,26 +1,40 @@
 # Performance
 
+## Chrome Performance trace with 520 activities
+
+![Chrome DevTools Performance panel recording the board with 520 activities](performance-trace.png)
+
+Recorded in the Chrome 158 Performance panel on the development build, so React's own Scheduler and Components tracks appear above the main thread. Before recording, Testing tools > "Load 520 demo activities" filled the board. The recording covers dragging one activity from Day 1 to Day 2, moving one with Alt + Right, and scrolling a virtualized column. The `sync` requests and the service worker thread show the save that follows each move.
+
+- [The drop, zoomed in](performance-trace-drop.png): the `Event: drop` task, then React's render and commit.
+- [The same steps before the animation fix](performance-trace-before.png): rendering never stops.
+
 ## Measurements
 
-The 520 demo activities were loaded with Testing tools, then "Load 520 demo activities". The React `<Profiler>` measured the app in development mode on a jsdom page.
+| What                                           | Result                                       |
+| ---------------------------------------------- | -------------------------------------------- |
+| Activity cards in the DOM with 520 loaded      | 63                                           |
+| Start dragging an activity                     | 88 to 144 ms (the app's handler: 7 to 12 ms) |
+| Drop an activity on another day                | 24 to 56 ms                                  |
+| Move an activity with Alt + Right              | 32 to 40 ms                                  |
+| Type a search letter that shrinks every column | 112 ms before the fix, 32 to 48 ms after     |
+| Open the first activity, then another one      | 104 to 144 ms, then 48 ms                    |
+| Main thread busy during the recording          | 87% before the fix, 44% after                |
 
-| What                                                             | Result                              |
-| ---------------------------------------------------------------- | ----------------------------------- |
-| Activity cards in the DOM with 520 loaded                        | 63 (about 9 per day column)         |
-| Moving one activity with Alt + Right, React's actual render time | 15.3 ms on average over 5 moves     |
-| The same move with nothing memoized (React's base time)          | 47.3 ms                             |
-| Typing a search with 520 loaded                                  | 57.3 ms (most visible cards change) |
-
-Add a Chrome screenshot here as `docs/profiler.png`. In Chrome DevTools, open React Profiler or Performance, load the 520 demo activities, record one drag between days, and take the screenshot.
-
-![Build chunks](build-chunks.png)
+Interaction times come from Chrome's Event Timing API, the same measurement as INP, on the production build (`npm run build`, then `npm run preview`) over three runs. Most of the drag start is Chrome drawing the drag image. The busy share comes from the trace's Summary tab: rendering, scripting, system and painting time against the length of the recording.
 
 ## Analysis
 
-With 520 activities, the biggest cost would be the DOM itself. Each day column holds about 74 activities, so a column with more than 30 cards switches to windowing. Only the rows inside its 560-pixel viewport, plus 4 rows of overscan, are rendered. Two spacer list items keep the scrollbar height true. That keeps the page at 63 cards instead of 520, so scrolling and drag-over stay smooth.
+With 520 activities, the first cost is the DOM. Each day column holds about 74 cards, so it is windowed: only the rows inside its 560-pixel viewport plus 4 rows of overscan are rendered, and two spacer items keep the scrollbar height true. The page keeps 63 cards instead of 520.
 
-The second cost is re-rendering. `ActivityCard` is wrapped in `React.memo`, and `DayColumn` uses a comparator that checks its card lists item by item. The handlers come from `useCallback` and read the latest state through a ref, so they keep the same identity between renders. When one card moves, only the two columns involved render again. The Profiler shows 15.3 ms for that render, against a base time of 47.3 ms for rendering everything. Column totals and the trip totals are `useMemo` values, so they are only recalculated when their cards change.
+The second cost is re-rendering. `ActivityCard` is wrapped in `React.memo`, its `onEdit`, `onMove` and `onDelete` callbacks come from `useCallback`, and `DayColumn` compares its card lists item by item, so a drop renders only the two columns involved. Column and trip totals are `useMemo` values.
 
-Search is the slowest action, because most visible cards really are different afterwards, so memo cannot skip them.
+The trace found a third cost. The main thread was busy for 87% of the recording, even between interactions, because the overpacked badges and the header scene ran infinite CSS animations, and the badge's `box-shadow` pulse repainted every frame. The animations now stop within five seconds, which cut rendering from 2,724 ms to 999 ms over the same steps and also meets WCAG 2.2.2.
 
-The bundle splits the two modals into their own chunks with `React.lazy`. `ActivityDetailModal` is 6.2 kB and `ConflictModal` is 2.9 kB, and they load on first use. The mock server is imported dynamically in `main.jsx`, so it is a separate 440 kB chunk and not part of the 269 kB app bundle.
+Measuring search found a fourth. A letter that left fewer than 30 matches per column switched windowing off and mounted about 170 cards at once, taking 112 ms. Columns now stay windowed whenever they contain more than 30 cards, so the same keystroke takes 32 to 48 ms.
+
+The two modals are lazy chunks of 6.2 kB and 3.1 kB, so the first open takes about 0.1 s and later opens about 48 ms.
+
+## Build output
+
+![npm run build output with the code-split chunks](build-chunks.png)
