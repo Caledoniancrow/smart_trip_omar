@@ -168,9 +168,9 @@ function DayColumn({
               setSize={visibleCards.length}
               shouldFocus={focusCardId === card.id}
               animate={!virtual}
-              onOpen={onOpenCard}
+              onEdit={onOpenCard}
+              onMove={onKeyMove}
               onDelete={onDeleteCard}
-              onKeyMove={onKeyMove}
             />
           );
         })}

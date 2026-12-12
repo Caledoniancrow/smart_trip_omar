@@ -9,9 +9,9 @@ function ActivityCard({
   setSize,
   shouldFocus,
   animate,
-  onOpen,
+  onEdit,
+  onMove,
   onDelete,
-  onKeyMove,
 }) {
   const [dragging, setDragging] = useState(false);
   const openRef = useRef(null);
@@ -33,7 +33,7 @@ function ActivityCard({
     const direction = directions[event.key];
     if (!direction) return;
     event.preventDefault();
-    onKeyMove(card.id, direction);
+    onMove(card.id, direction);
   };
 
   return (
@@ -55,7 +55,7 @@ function ActivityCard({
           <button
             ref={openRef}
             type="button"
-            onClick={() => onOpen(card.id)}
+            onClick={() => onEdit(card.id)}
             onKeyDown={handleKeyDown}
             aria-describedby="card-move-hint"
             className="block w-full truncate rounded text-left font-semibold leading-snug after:absolute after:inset-0 after:rounded-xl after:content-['']"
