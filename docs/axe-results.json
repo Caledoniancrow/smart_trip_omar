@@ -1,0 +1,44 @@
+[
+  {
+    "state": "Board, light theme",
+    "passes": 40,
+    "violations": [],
+    "incomplete": ["color-contrast", "landmark-one-main", "page-has-heading-one"]
+  },
+  {
+    "state": "Add activity dialog",
+    "passes": 43,
+    "violations": [],
+    "incomplete": ["color-contrast", "form-field-multiple-labels"]
+  },
+  {
+    "state": "Add activity dialog with errors",
+    "passes": 43,
+    "violations": [],
+    "incomplete": ["color-contrast", "form-field-multiple-labels"]
+  },
+  {
+    "state": "Delete confirm dialog",
+    "passes": 43,
+    "violations": [],
+    "incomplete": ["color-contrast"]
+  },
+  {
+    "state": "Conflict dialog (409)",
+    "passes": 48,
+    "violations": [],
+    "incomplete": ["color-contrast"]
+  },
+  {
+    "state": "Board, dark theme",
+    "passes": 40,
+    "violations": [],
+    "incomplete": ["color-contrast", "landmark-one-main", "page-has-heading-one"]
+  },
+  {
+    "state": "520 activities, virtualized",
+    "passes": 40,
+    "violations": [],
+    "incomplete": ["color-contrast", "landmark-one-main", "page-has-heading-one"]
+  }
+]
