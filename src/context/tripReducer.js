@@ -122,6 +122,18 @@ function pickBefore(changes) {
   return Object.fromEntries(Object.entries(changes).map(([id, change]) => [id, change.before]));
 }
 
+function isStepBefore(step, mutation) {
+  const stepColumns = byId(step.columns);
+  return (
+    Object.entries(mutation.cards).every(
+      ([id, change]) => (step.cards[id] ?? null) === change.before,
+    ) &&
+    Object.entries(mutation.columns).every(
+      ([id, change]) => (stepColumns[id] ?? null) === change.before,
+    )
+  );
+}
+
 function setVersions(state, versions) {
   const cards = { ...state.cards };
   Object.entries(versions.cards ?? {}).forEach(([id, version]) => {
@@ -269,12 +281,15 @@ export function tripReducer(state, action) {
     case "ROLLBACK": {
       const mutation = state.queue.find((item) => item.id === payload.mutationId);
       if (!mutation) return state;
+      const lastStep = state.past[state.past.length - 1];
+      const dropStep = Boolean(lastStep) && isStepBefore(lastStep, mutation);
       return {
         ...state,
         ...applyEntities(state, {
           cards: pickBefore(mutation.cards),
           columns: pickBefore(mutation.columns),
         }),
+        past: dropStep ? state.past.slice(0, -1) : state.past,
         queue: state.queue.filter((item) => item.id !== mutation.id),
       };
     }
