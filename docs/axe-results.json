@@ -1,44 +1,233 @@
-[
-  {
-    "state": "Board, light theme",
-    "passes": 40,
-    "violations": [],
-    "incomplete": ["color-contrast", "landmark-one-main", "page-has-heading-one"]
-  },
-  {
-    "state": "Add activity dialog",
-    "passes": 43,
-    "violations": [],
-    "incomplete": ["color-contrast", "form-field-multiple-labels"]
-  },
-  {
-    "state": "Add activity dialog with errors",
-    "passes": 43,
-    "violations": [],
-    "incomplete": ["color-contrast", "form-field-multiple-labels"]
-  },
-  {
-    "state": "Delete confirm dialog",
-    "passes": 43,
-    "violations": [],
-    "incomplete": ["color-contrast"]
-  },
-  {
-    "state": "Conflict dialog (409)",
-    "passes": 48,
-    "violations": [],
-    "incomplete": ["color-contrast"]
-  },
-  {
-    "state": "Board, dark theme",
-    "passes": 40,
-    "violations": [],
-    "incomplete": ["color-contrast", "landmark-one-main", "page-has-heading-one"]
-  },
-  {
-    "state": "520 activities, virtualized",
-    "passes": 40,
-    "violations": [],
-    "incomplete": ["color-contrast", "landmark-one-main", "page-has-heading-one"]
-  }
-]
+{
+  "tool": "axe-core 4.14.1",
+  "browser": "Chrome 158.0.8127.108 (headless)",
+  "url": "http://localhost:4173/",
+  "tags": ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa", "best-practice"],
+  "date": "2026-12-12",
+  "runs": [
+    {
+      "state": "Board, light theme",
+      "passes": 47,
+      "violations": [],
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "nodes": 8,
+          "targets": [".text-on-band\\/90", "h1", ".max-w-xl > .mt-2"],
+          "why": "Element's background color could not be determined due to a background gradient"
+        }
+      ]
+    },
+    {
+      "state": "Activity details",
+      "passes": 50,
+      "violations": [],
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "nodes": 8,
+          "targets": [".text-on-band\\/90", "h1", ".max-w-xl > .mt-2"],
+          "why": "Element's background color could not be determined due to a background gradient"
+        }
+      ]
+    },
+    {
+      "state": "New activity form",
+      "passes": 48,
+      "violations": [],
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "nodes": 8,
+          "targets": [".text-on-band\\/90", "h1", ".max-w-xl > .mt-2"],
+          "why": "Element's background color could not be determined due to a background gradient"
+        }
+      ]
+    },
+    {
+      "state": "New activity form with errors",
+      "passes": 48,
+      "violations": [],
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "nodes": 8,
+          "targets": [".text-on-band\\/90", "h1", ".max-w-xl > .mt-2"],
+          "why": "Element's background color could not be determined due to a background gradient"
+        }
+      ]
+    },
+    {
+      "state": "Delete confirmation",
+      "passes": 48,
+      "violations": [],
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "nodes": 8,
+          "targets": [".text-on-band\\/90", "h1", ".max-w-xl > .mt-2"],
+          "why": "Element's background color could not be determined due to a background gradient"
+        }
+      ]
+    },
+    {
+      "state": "Over budget",
+      "passes": 47,
+      "violations": [],
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "nodes": 8,
+          "targets": [".text-on-band\\/90", "h1", ".max-w-xl > .mt-2"],
+          "why": "Element's background color could not be determined due to a background gradient"
+        }
+      ]
+    },
+    {
+      "state": "Testing tools open",
+      "passes": 47,
+      "violations": [],
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "nodes": 8,
+          "targets": [".text-on-band\\/90", "h1", ".max-w-xl > .mt-2"],
+          "why": "Element's background color could not be determined due to a background gradient"
+        }
+      ]
+    },
+    {
+      "state": "Error screen",
+      "passes": 43,
+      "violations": [],
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "nodes": 8,
+          "targets": [".text-on-band\\/90", "h1", ".max-w-xl > .mt-2"],
+          "why": "Element's background color could not be determined due to a background gradient"
+        }
+      ]
+    },
+    {
+      "state": "Board, dark theme",
+      "passes": 47,
+      "violations": [],
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "nodes": 8,
+          "targets": [".text-on-band\\/90", "h1", ".max-w-xl > .mt-2"],
+          "why": "Element's background color could not be determined due to a background gradient"
+        }
+      ]
+    },
+    {
+      "state": "Form with errors, dark theme",
+      "passes": 48,
+      "violations": [],
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "nodes": 8,
+          "targets": [".text-on-band\\/90", "h1", ".max-w-xl > .mt-2"],
+          "why": "Element's background color could not be determined due to a background gradient"
+        }
+      ]
+    },
+    {
+      "state": "Conflict dialog (409), light theme",
+      "passes": 53,
+      "violations": [],
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "nodes": 8,
+          "targets": [".text-on-band\\/90", "h1", ".max-w-xl > .mt-2"],
+          "why": "Element's background color could not be determined due to a background gradient"
+        }
+      ]
+    },
+    {
+      "state": "Conflict dialog (409), dark theme",
+      "passes": 53,
+      "violations": [],
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "nodes": 8,
+          "targets": [".text-on-band\\/90", "h1", ".max-w-xl > .mt-2"],
+          "why": "Element's background color could not be determined due to a background gradient"
+        }
+      ]
+    },
+    {
+      "state": "Error toast after a 500 rollback",
+      "passes": 47,
+      "violations": [],
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "nodes": 8,
+          "targets": [".text-on-band\\/90", "h1", ".max-w-xl > .mt-2"],
+          "why": "Element's background color could not be determined due to a background gradient"
+        }
+      ]
+    },
+    {
+      "state": "Search with no results",
+      "passes": 47,
+      "violations": [],
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "nodes": 8,
+          "targets": [".text-on-band\\/90", "h1", ".max-w-xl > .mt-2"],
+          "why": "Element's background color could not be determined due to a background gradient"
+        }
+      ]
+    },
+    {
+      "state": "520 activities, virtualized",
+      "passes": 48,
+      "violations": [],
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "nodes": 8,
+          "targets": [".text-on-band\\/90", "h1", ".max-w-xl > .mt-2"],
+          "why": "Element's background color could not be determined due to a background gradient"
+        }
+      ]
+    },
+    {
+      "state": "Board on a 375 px phone",
+      "passes": 47,
+      "violations": [],
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "nodes": 8,
+          "targets": [".text-on-band\\/90", "h1", ".max-w-xl > .mt-2"],
+          "why": "Element's background color could not be determined due to a background gradient"
+        }
+      ]
+    }
+  ]
+}
