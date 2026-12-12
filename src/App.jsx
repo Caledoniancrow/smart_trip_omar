@@ -25,11 +25,15 @@ function getStartingTheme() {
   return loadPreference("theme", prefersDark ? "dark" : "light");
 }
 
-function ModalLoading() {
+function ModalLoading({ label }) {
   return (
     <div role="status" className="fixed inset-0 z-50 grid place-items-center bg-black/30">
-      <span className="rounded-xl bg-card px-4 py-3 font-semibold text-ink shadow-lg">
-        Opening…
+      <span className="inline-flex items-center gap-3 rounded-xl bg-card px-4 py-3 font-semibold text-ink shadow-lg">
+        <span
+          className="size-5 animate-spin rounded-full border-2 border-line-strong border-t-nile"
+          aria-hidden="true"
+        />
+        {label}
       </span>
     </div>
   );
@@ -346,7 +350,17 @@ function Planner() {
         N for a new activity. On a card, Alt + arrow keys move it.
       </footer>
 
-      <Suspense fallback={<ModalLoading />}>
+      <Suspense
+        fallback={
+          <ModalLoading
+            label={
+              modal?.kind === "new"
+                ? "Loading the new activity form…"
+                : "Loading the activity details…"
+            }
+          />
+        }
+      >
         {modal && modalColumn && (modal.kind === "new" || modalCard) && (
           <ActivityDetailModal
             key={modal.kind === "new" ? `new-${modal.columnId}` : modal.cardId}
@@ -359,6 +373,8 @@ function Planner() {
             onClose={closeModal}
           />
         )}
+      </Suspense>
+      <Suspense fallback={<ModalLoading label="Loading the version comparison…" />}>
         {showConflict && !modal && !confirm && (
           <ConflictModal
             conflict={conflict}
