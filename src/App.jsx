@@ -362,6 +362,7 @@ function Planner() {
         {showConflict && !modal && !confirm && (
           <ConflictModal
             conflict={conflict}
+            columns={state.columns}
             currency={currency}
             onKeepMine={keepMine}
             onUseServer={acceptServerVersion}

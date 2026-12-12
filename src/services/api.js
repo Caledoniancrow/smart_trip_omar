@@ -30,6 +30,7 @@ export function buildSyncPayload(mutation, state) {
       type: "card",
       id,
       baseVersion: current?.version ?? change.before?.version ?? 0,
+      base: change.before,
       data: current,
     });
   });
@@ -39,6 +40,7 @@ export function buildSyncPayload(mutation, state) {
       type: "column",
       id,
       baseVersion: current?.version ?? change.before?.version ?? 0,
+      base: change.before,
       data: current,
     });
   });

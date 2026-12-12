@@ -3,8 +3,9 @@ import { formatDuration, formatMoney } from "../utils/helpers";
 
 const CARD_FIELDS = [
   ["title", "Title", (value) => value],
+  ["columnId", "Day", (value, format) => format.dayName(value)],
   ["duration", "Time", (value) => formatDuration(value)],
-  ["cost", "Cost", (value, currency) => formatMoney(value, currency)],
+  ["cost", "Cost", (value, format) => formatMoney(value, format.currency)],
   ["notes", "Notes", (value) => value || "None"],
   ["tags", "Tags", (value) => (value.length > 0 ? value.join(", ") : "None")],
 ];
@@ -18,9 +19,21 @@ function isDifferent(a, b) {
   return JSON.stringify(a) !== JSON.stringify(b);
 }
 
-export default function ConflictModal({ conflict, currency, onKeepMine, onUseServer, onClose }) {
+export default function ConflictModal({
+  conflict,
+  columns,
+  currency,
+  onKeepMine,
+  onUseServer,
+  onClose,
+}) {
   const fields = conflict.type === "card" ? CARD_FIELDS : COLUMN_FIELDS;
   const name = conflict.type === "card" ? "activity" : "day";
+  const format = {
+    currency,
+    dayName: (columnId) =>
+      columns.find((column) => column.id === columnId)?.title ?? "A day that was removed",
+  };
   const changedCount = fields.filter(([key]) =>
     isDifferent(conflict.local[key], conflict.server[key]),
   ).length;
@@ -71,8 +84,8 @@ export default function ConflictModal({ conflict, currency, onKeepMine, onUseSer
                       </span>
                     )}
                   </th>
-                  <td className="py-2 pr-3 align-top">{show(conflict.local[key], currency)}</td>
-                  <td className="py-2 align-top">{show(conflict.server[key], currency)}</td>
+                  <td className="py-2 pr-3 align-top">{show(conflict.local[key], format)}</td>
+                  <td className="py-2 align-top">{show(conflict.server[key], format)}</td>
                 </tr>
               );
             })}

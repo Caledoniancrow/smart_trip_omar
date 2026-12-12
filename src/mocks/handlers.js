@@ -5,7 +5,7 @@ const serverRecords = new Map();
 const remotelyEdited = new Set();
 
 function makeRemoteEdit(change) {
-  const stored = serverRecords.get(change.id)?.data ?? change.data;
+  const stored = serverRecords.get(change.id)?.data ?? change.base ?? change.data;
   const version = change.baseVersion + 1;
   const lastModifiedAt = new Date().toISOString();
   if (change.type === "card") {
