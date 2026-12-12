@@ -86,7 +86,7 @@ function DayColumn({
   return (
     <section
       aria-labelledby={`column-${column.id}`}
-      className={`flex w-[min(19rem,85vw)] shrink-0 snap-start flex-col rounded-2xl border bg-surface transition-colors ${
+      className={`relative flex w-[min(19rem,85vw)] shrink-0 snap-start flex-col rounded-2xl border bg-surface transition-colors ${
         dropping ? "border-clay bg-drop ring-2 ring-clay" : "border-line"
       } ${column.archived ? "opacity-75" : ""}`}
     >
@@ -130,15 +130,15 @@ function DayColumn({
             {cards.length} {cards.length === 1 ? "activity" : "activities"}
           </span>
         </p>
-        {overpacked && (
-          <p
-            role="status"
-            className="mt-2 inline-flex animate-pulse-soft items-center gap-1.5 rounded-full bg-warn px-3 py-1 text-sm font-bold text-on-warn"
-          >
-            <Icon name="alert" className="size-4" />
-            Overpacked day: over 12 hours planned
-          </p>
-        )}
+        <div role="status">
+          {overpacked && (
+            <p className="mt-2 inline-flex animate-pulse-soft items-center gap-1.5 rounded-full bg-warn px-3 py-1 text-sm font-bold text-on-warn">
+              <Icon name="alert" className="size-4" />
+              <span className="sr-only">{column.title}:</span>
+              Overpacked day: over 12 hours planned
+            </p>
+          )}
+        </div>
       </header>
 
       <ol
