@@ -37,7 +37,7 @@ function DayColumn({
   const totals = useMemo(() => sumCards(cards), [cards]);
   const isDay = column.kind === "day";
   const overpacked = isDay && totals.minutes > OVERPACKED_MINUTES;
-  const virtual = visibleCards.length > VIRTUALIZE_AFTER;
+  const virtual = cards.length > VIRTUALIZE_AFTER;
 
   const start = virtual ? Math.max(0, Math.floor(scrollTop / CARD_ROW_HEIGHT) - OVERSCAN) : 0;
   const end = virtual
